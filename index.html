@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaussian Filter Analysis - Portrait Smoothness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Gaussian Filter Analysis</h1>
+            <p class="subtitle">Explore how kernel size affects portrait smoothness and detail preservation</p>
+        </header>
+
+        <div class="info-box">
+            <div class="info-icon">ℹ️</div>
+            <div class="info-content">
+                <p class="info-title">How Gaussian Filters Work:</p>
+                <ul>
+                    <li><strong>Small kernels (3-7)</strong>: Minimal smoothing, preserves fine details like skin texture and hair</li>
+                    <li><strong>Medium kernels (9-15)</strong>: Balanced smoothing, reduces minor blemishes while keeping facial features sharp</li>
+                    <li><strong>Large kernels (21+)</strong>: Heavy smoothing, creates soft-focus effect but may lose important details</li>
+                    <li><strong>Sigma (σ)</strong>: Controls the spread of the blur. Higher values = stronger blur effect</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="upload-area" class="upload-area">
+            <div class="upload-icon">📤</div>
+            <label for="image-input" class="upload-label">Upload a portrait photo</label>
+            <input type="file" id="image-input" accept="image/*" class="hidden-input">
+            <p class="upload-hint">PNG, JPG up to 10MB</p>
+        </div>
+
+        <div id="comparison-area" class="comparison-area hidden">
+            <div class="image-grid">
+                <div class="image-container">
+                    <h3>Original Image</h3>
+                    <canvas id="original-canvas"></canvas>
+                </div>
+                <div class="image-container">
+                    <h3>Filtered Image <span id="processing-text" class="processing hidden">(Processing...)</span></h3>
+                    <canvas id="filtered-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="control-group">
+                    <div class="control-header">
+                        <label class="control-label">Kernel Size: <span id="kernel-value">5</span>x<span id="kernel-value-2">5</span></label>
+                        <div class="button-group">
+                            <button class="size-btn active" data-size="3">3</button>
+                            <button class="size-btn" data-size="5">5</button>
+                            <button class="size-btn" data-size="7">7</button>
+                            <button class="size-btn" data-size="9">9</button>
+                            <button class="size-btn" data-size="11">11</button>
+                            <button class="size-btn" data-size="15">15</button>
+                            <button class="size-btn" data-size="21">21</button>
+                            <button class="size-btn" data-size="31">31</button>
+                        </div>
+                    </div>
+                    <input type="range" id="kernel-slider" min="3" max="31" step="2" value="5" class="slider">
+                    <div class="slider-labels">
+                        <span>Sharp (3x3)</span>
+                        <span>Smooth (31x31)</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-header">
+                        <label class="control-label">Sigma (σ): <span id="sigma-value">1.0</span></label>
+                    </div>
+                    <input type="range" id="sigma-slider" min="0.5" max="5" step="0.1" value="1.0" class="slider">
+                    <div class="slider-labels">
+                        <span>Subtle (0.5)</span>
+                        <span>Strong (5.0)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="download-btn" class="btn btn-primary">
+                    <span class="btn-icon">⬇️</span>
+                    Download Filtered Image
+                </button>
+                <label for="new-image-input" class="btn btn-secondary">
+                    <span class="btn-icon">📤</span>
+                    Upload New Image
+                    <input type="file" id="new-image-input" accept="image/*" class="hidden-input">
+                </label>
+            </div>
+        </div>
+
+        <div class="effects-guide">
+            <h2>Understanding the Effects</h2>
+            <div class="effects-grid">
+                <div class="effect-card effect-small">
+                    <h3>Small Kernels (3-7)</h3>
+                    <p>Minimal smoothing that preserves sharp edges, fine details, and texture. Best for subtle noise reduction without losing detail.</p>
+                </div>
+                <div class="effect-card effect-medium">
+                    <h3>Medium Kernels (9-15)</h3>
+                    <p>Balanced approach for portrait retouching. Smooths skin while maintaining facial features and natural appearance.</p>
+                </div>
+                <div class="effect-card effect-large">
+                    <h3>Large Kernels (21+)</h3>
+                    <p>Heavy smoothing creates soft-focus effects. May blur important details but effective for artistic or glamour photography.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
